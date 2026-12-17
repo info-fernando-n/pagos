@@ -12,19 +12,19 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard General') }}
+                    <x-nav-link :href="route('dashboard') " :active="request()->routeIs('dashboard')">
+                        {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link href="{{ route('hipotecario.index') }}" :active="request()->routeIs('hipotecario.*')">
-                        Crédito Hipotecario
+                    <x-nav-link :href="route('hipotecario.index') " :active="request()->routeIs('hipotecario.*')">
+                        {{ __('Crédito Hipotecario') }}
                     </x-nav-link>
-                    <x-nav-link href="{{ route('servicios.index') }}" :active="request()->routeIs('servicios.*')">
-                        Servicios Básicos
+                    <x-nav-link :href=" route('servicios.index') " :active="request()->routeIs('servicios.*')">
+                        {{ __('Servicios Básicos') }}
                     </x-nav-link>
-                        @role('Administrador')
-                    <x-nav-link href="{{ route('usuarios.index') }}" :active="request()->routeIs('usuarios.*')">
-                        Usuarios y Roles
-                    </x-nav-link>
+                    @role('Administrador')
+                        <x-nav-link :href=" route('usuarios.index') " :active="request()->routeIs('usuarios.*')">
+                            {{ __('Usuarios y Roles') }}
+                        </x-nav-link>
                     @endrole
                 </div>
             </div>
@@ -153,6 +153,18 @@
             <x-responsive-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('hipotecario.index')" :active="request()->routeIs('hipotecario.*')">
+                {{ __('Crédito Hipotecario') }}
+            </x-responsive-nav-link>
+            <x-nav-link :href="route('servicios.index')" :active="request()->routeIs('servicios.*')">
+                {{ __('Servicios Básicos') }}
+            </x-nav-link>
+            @role('Administrador')
+                <x-nav-link :href="route('usuarios.index')" :active="request()->routeIs('usuarios.*')">
+                    {{ __('Usuarios y Roles') }}
+                </x-nav-link>
+            @endrole
         </div>
 
         <!-- Responsive Settings Options -->
